@@ -9,7 +9,10 @@ require("lazy").setup({
     {
         "nvim-telescope/telescope.nvim",
         version = "*",
-        dependencies = { "nvim-lua/plenary.nvim" },
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+            { "nvim-telescope/telescope-fzf-native.nvim", build = "make" }, -- loaded in after/plugin/telescope.lua
+        },
     },
 
     {
@@ -106,6 +109,10 @@ require("lazy").setup({
                 diagnostics = "nvim_lsp",
                 -- Start the tabs after the explorer instead of above it.
                 offsets = { { filetype = "neo-tree", text = "Explorer", highlight = "Directory", separator = true } },
+                -- Hide directory buffers (e.g. from `nvim .`); only files get tabs.
+                custom_filter = function(bufnr)
+                    return vim.fn.isdirectory(vim.api.nvim_buf_get_name(bufnr)) == 0
+                end,
             },
             -- Keep file names in the normal tab color; only the diagnostic count shows severity.
             highlights = function(defaults)

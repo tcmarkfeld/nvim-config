@@ -35,6 +35,22 @@ vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 vim.keymap.set("n", "<C-M-Right>", "$")
 vim.keymap.set("n", "<C-M-Left>", "^")
 
+-- macOS text editing. Terminals send Option+arrows as <M-Left>/<M-Right> or <M-b>/<M-f>.
+vim.keymap.set({ "i", "c" }, "<M-BS>", "<C-w>")
+vim.keymap.set({ "i", "c" }, "<D-BS>", "<C-u>")
+for _, key in ipairs({ "<M-Left>", "<M-b>" }) do
+    vim.keymap.set({ "n", "x" }, key, "b")
+    vim.keymap.set({ "i", "c" }, key, "<S-Left>")
+end
+for _, key in ipairs({ "<M-Right>", "<M-f>" }) do
+    vim.keymap.set({ "n", "x" }, key, "w")
+    vim.keymap.set({ "i", "c" }, key, "<S-Right>")
+end
+vim.keymap.set({ "n", "x" }, "<D-Left>", "^")
+vim.keymap.set({ "n", "x" }, "<D-Right>", "$")
+vim.keymap.set({ "i", "c" }, "<D-Left>", "<Home>")
+vim.keymap.set({ "i", "c" }, "<D-Right>", "<End>")
+
 
 vim.keymap.set("n", "<leader>s", ":%s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<Left><Left><Left>")
 vim.keymap.set("n", "<leader>sl", ":s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<Left><Left><Left>")
