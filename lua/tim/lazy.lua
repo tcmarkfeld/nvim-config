@@ -150,6 +150,15 @@ require("lazy").setup({
 
     { "markwoodhall/vim-nuget", dependencies = { "mattn/webapi-vim" } },
     "junegunn/fzf.vim",
+
+    -- File picker + live grep with frecency ranking. Keymaps in after/plugin/fff.lua.
+    {
+        "dmtrKovalenko/fff",
+        tag = "v0.12.0", -- pinned; the repo cuts several nightly tags a day
+        build = function() require("fff.download").download_or_build_binary() end,
+        lazy = false, -- the plugin lazy-initialises itself
+        opts = {},
+    },
 }, {
     rocks = { enabled = false },
 })
