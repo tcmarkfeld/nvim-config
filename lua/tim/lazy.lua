@@ -107,6 +107,22 @@ require("lazy").setup({
         opts = {
             options = {
                 diagnostics = "nvim_lsp",
+                -- Switch in place so closing the file window cannot focus Neo-tree on mouse release.
+                close_command = function(bufnr)
+                    local win = vim.fn.bufwinid(bufnr)
+                    if win ~= -1 then
+                        local tabs = require("bufferline").get_elements().elements
+                        for i, tab in ipairs(tabs) do
+                            if tab.id == bufnr then
+                                local next_tab = tabs[i - 1] or tabs[i + 1]
+                                local target = next_tab and next_tab.id or vim.api.nvim_create_buf(true, false)
+                                vim.api.nvim_win_set_buf(win, target)
+                                break
+                            end
+                        end
+                    end
+                    vim.cmd.bdelete(bufnr)
+                end,
                 -- Start the tabs after the explorer instead of above it.
                 offsets = { { filetype = "neo-tree", text = "Explorer", highlight = "Directory", separator = true } },
                 -- Hide directory buffers (e.g. from `nvim .`); only files get tabs.
