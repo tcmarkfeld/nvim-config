@@ -11,6 +11,9 @@ function ColorMyPencils(color)
     vim.api.nvim_set_hl(0, "LineNr", { fg = "#8A8A8A" }) -- Medium gray
     vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#FFD700", bold = true }) -- gold
 
+    vim.api.nvim_set_hl(0, "HoverNormal", { bg = "#30343B", fg = "#E6E8EC" })
+    vim.api.nvim_set_hl(0, "HoverBorder", { bg = "#30343B", fg = "#8296AF" })
+
     -- Let Tree-sitter distinguish Go control flow from declarations.
     vim.api.nvim_set_hl(0, "@lsp.type.keyword.go", {})
     vim.api.nvim_set_hl(0, "@keyword.coroutine.go", { link = "@keyword.repeat" })

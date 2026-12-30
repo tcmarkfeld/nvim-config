@@ -8,11 +8,31 @@ require('mason-lspconfig').setup({
         ensure_installed = { 'lua_ls', 'omnisharp', 'rust_analyzer', 'jdtls', 'basedpyright', 'ts_ls', 'gopls' },
 })
 
--- Same keymaps lsp-zero's default_keymaps set. K, [d and ]d are Neovim defaults.
+local function hover()
+        vim.lsp.buf.hover({ border = 'rounded', max_width = 76, max_height = 18 })
+end
+
+vim.api.nvim_create_user_command('LspHover', hover, {})
+vim.cmd('anoremenu PopUp.Inspect <Cmd>LspHover<CR>')
+
+vim.api.nvim_create_autocmd('FileType', {
+        pattern = 'markdown',
+        callback = function(args)
+                local win = vim.fn.bufwinid(args.buf)
+                if win ~= -1 and vim.w[win]['textDocument/hover'] then
+                        vim.wo[win].winhighlight = 'NormalFloat:HoverNormal,FloatBorder:HoverBorder'
+                end
+        end,
+})
+
+-- Same keymaps lsp-zero's default_keymaps set. [d and ]d are Neovim defaults.
 vim.api.nvim_create_autocmd('LspAttach', {
         callback = function(args)
                 local map = function(mode, lhs, rhs, desc)
                         vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, desc = desc })
+                end
+                if vim.lsp.get_client_by_id(args.data.client_id):supports_method('textDocument/hover', args.buf) then
+                        map('n', 'K', hover, 'Show documentation')
                 end
                 map('n', 'gd', vim.lsp.buf.definition, 'Go to definition')
                 map('n', 'gD', vim.lsp.buf.declaration, 'Go to declaration')
